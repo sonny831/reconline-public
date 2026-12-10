@@ -1,0 +1,1 @@
+# No third-party Python runtime dependencies. External scan tools are listed in README.md.

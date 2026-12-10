@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reconline — Saved Reports</title>
+  <meta name="description" content="Saved local website exposure scan reports.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+  <div class="noise"></div>
+  <nav>
+    <a class="brand" href="/" aria-label="Reconline home"><span class="brand-mark"><i></i><i></i><i></i></span><span>RECONLINE</span></a>
+    <div class="nav-meta"><a href="/?class_id=avail">NEW SCAN</a><a href="/docs/server-attack-compatibility.md" target="_blank">SERVER GUIDE</a><span><i class="pulse"></i> local archive</span></div>
+  </nav>
+  <main>
+    <section class="archive archive-page" aria-labelledby="archive-title">
+      <div class="eyebrow"><span>01</span> LOCAL ARCHIVE</div>
+      <div class="archive-head">
+        <div>
+          <h1 id="archive-title">Saved scan<br><em>reports.</em></h1>
+          <p id="archive-copy">Choose a class to load its websites and scan results.</p>
+        </div>
+        <div class="archive-controls">
+          <details class="filter-panel">
+            <summary>FILTER ARCHIVE</summary>
+            <div id="archive-filter" class="filter-checks" aria-label="Filter saved reports">
+            <output id="archive-filter-count" class="filter-match-count" aria-live="polite">0 CLIENTS</output>
+            <label><input type="checkbox" value="version"><span></span>WP VERSION</label>
+            <label><input type="checkbox" value="server_version"><span></span>SERVER VERSION</label>
+            <label><input type="checkbox" value="dos_affected"><span></span>SERVER DOS AFFECTED</label>
+            <label><input type="checkbox" value="dos_review"><span></span>DOS REVIEW</label>
+            <label><input type="checkbox" value="http2_bomb"><span></span>HTTP/2 BOMB</label>
+            <label><input type="checkbox" value="desync_version_match"><span></span>DESYNC VERSION MATCH</label>
+            <label><input type="checkbox" value="cl0_review"><span></span>CL.0 REVIEW</label>
+            <label><input type="checkbox" value="h2_desync_review"><span></span>H2 DESYNC REVIEW</label>
+            <label><input type="checkbox" value="proxy_chain"><span></span>PROXY CHAIN</label>
+            <label><input type="checkbox" value="protocol_http1"><span></span>HTTP/1.X COMPATIBLE</label>
+            <label><input type="checkbox" value="protocol_http2"><span></span>HTTP/2 COMPATIBLE</label>
+            <label><input type="checkbox" value="protocol_http3"><span></span>HTTP/3 COMPATIBLE</label>
+            <label><input type="checkbox" value="unshielded"><span></span>UNSHIELDED</label>
+            <label><input type="checkbox" value="plugin_alert"><span></span>PLUGIN / THEME</label>
+            <label><input type="checkbox" value="plugin_version"><span></span>PLUGIN VERSION</label>
+            <label><input type="checkbox" value="component_version_missing"><span></span>COMPONENT VERSION MISSING</label>
+            <label><input type="checkbox" value="theme"><span></span>HAS THEME</label>
+            <label><input type="checkbox" value="searchsploit_match"><span></span>VERSION-APPLICABLE EXPLOIT</label>
+            <label><input type="checkbox" value="searchsploit_name_match"><span></span>SEARCHSPLOIT NAME MATCH</label>
+            <label><input type="checkbox" value="searchsploit_version_match"><span></span>EXACT VERSION QUERY MATCH</label>
+            <label><input type="checkbox" value="version_missing"><span></span>WP VERSION MISSING</label>
+            <label><input type="checkbox" value="tool_error"><span></span>TOOL ERRORS</label>
+            <label><input type="checkbox" value="incomplete"><span></span>PARTIAL / UNREACHABLE</label>
+            <label><input type="checkbox" value="no_cdn"><span></span>NO CDN</label>
+            <label><input type="checkbox" value="wordpress"><span></span>WORDPRESS</label>
+            <label><input type="checkbox" value="wp_not_run"><span></span>WP CHECK NOT RUN</label>
+            <label><input type="checkbox" value="xmlrpc"><span></span>XML-RPC</label>
+            <label><input type="checkbox" value="monitored"><span></span>AFFECTED WP</label>
+            <label><input type="checkbox" value="high"><span></span>RISK 50+</label>
+            <div class="manual-filter-group" aria-label="Manual website check filters">
+              <small>MANUAL CHECK</small>
+              <label><input type="checkbox" value="manual_not_vulnerable"><span></span>NOT VULNERABLE</label>
+              <label><input type="checkbox" value="manual_unchecked"><span></span>NOT CHECKED</label>
+              <label><input type="checkbox" value="manual_vulnerable"><span></span>VULNERABLE</label>
+            </div>
+            <label class="filter-search-label" for="archive-server-query">SERVER / VERSION
+              <input id="archive-server-query" class="filter-search" type="search" placeholder="e.g. Apache/2.4" autocomplete="off">
+            </label>
+            <button id="clear-archive-filters" class="filter-clear" type="button">ALL</button>
+          </div>
+          </details>
+          <button id="refresh-archive" class="secondary" type="button">REFRESH</button>
+          <label class="consent archive-auth"><input id="wp-authorized" type="checkbox"><span class="check"></span>AUTHORIZED TO RUN QUEUED CHECKS</label>
+          <button id="queue-selected-wp" class="secondary" type="button">ADD SELECTED TO WP QUEUE</button>
+          <button id="run-wp-queue" class="secondary" type="button">RUN WP QUEUE · <span id="wp-queue-count">0</span></button>
+          <button id="export-archive-urls" class="secondary" type="button">EXPORT FILTERED URLS ↓</button>
+          <button id="export-archive-csv" class="secondary" type="button">EXPORT DETAILED CSV ↓</button>
+        </div>
+      </div>
+      <section class="archive-classes" aria-labelledby="archive-classes-title">
+        <div class="archive-classes-head">
+          <div>
+            <small>WEBSITE CLASSES</small>
+            <h2 id="archive-classes-title">Sections</h2>
+          </div>
+          <form id="archive-class-form" class="archive-class-form">
+            <label for="archive-class-name">NEW CLASS</label>
+            <input id="archive-class-name" name="name" type="text" maxlength="40" placeholder="Class name" required autocomplete="off">
+            <button class="secondary" type="submit">CREATE</button>
+          </form>
+        </div>
+        <div id="archive-class-list" class="archive-class-list" aria-live="polite">
+          <p class="archive-empty">Loading classes…</p>
+        </div>
+      </section>
+      <div id="archive-results" class="archive-results" aria-live="polite"></div>
+      <button id="archive-load-more" class="secondary load-more hidden" type="button">LOAD MORE</button>
+    </section>
+  </main>
+  <footer><span>RECONLINE / LOCAL SECURITY UTILITY</span><span>AUTHORIZED TESTING ONLY</span></footer>
+  <script src="{{ url_for('static', filename='history.js') }}"></script>
+</body>
+</html>

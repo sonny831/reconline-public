@@ -1,0 +1,50 @@
+# Python environments and build output
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+.venv/
+venv/
+*.egg-info/
+build/
+dist/
+
+# Local website inventories, scan evidence, queues, and backups
+scan_log.json*
+queue_state.json*
+wordpress_queue_state.json*
+target_classes.json*
+.scan*
+.scan-*
+*.sqlite*
+*.db
+*.db-*
+*.tmp
+backups/
+
+# Operator target lists and generated exports
+/sites.txt
+/targets.txt
+/affected-wp-domains.txt
+/results*.json
+/results*.jsonl
+/results*.csv
+reconline-*.csv
+reconline-*.txt
+affected-wp-*.txt
+*.7z
+*.zip
+
+# Credentials and local machine files
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.aws/
+.codex/
+.agents/
+.DS_Store
+.idea/
+.vscode/

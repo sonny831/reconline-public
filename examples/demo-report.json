@@ -1,0 +1,1457 @@
+{
+  "version": 2,
+  "synthetic": true,
+  "description": "Fictional documentation fixture. No websites were contacted.",
+  "reports": [
+    {
+      "id": "demo-report",
+      "timestamp": "2026-12-01T12:00:00+00:00",
+      "summary": {
+        "targets": 3,
+        "average_risk": 37
+      },
+      "invalid": [],
+      "scans": [
+        {
+          "lead_id": "demo-shop",
+          "url": "https://shop.example.com/",
+          "analysis": {
+            "analysis_version": 10,
+            "wordpress_checks_enabled": false,
+            "wordpress_versions": [],
+            "target_version_matches": [],
+            "target_version_detected": false,
+            "wordpress_version_check": {
+              "used": false,
+              "wordpress_detected": false,
+              "versions": [],
+              "affected": false,
+              "summary": "WordPress checks were disabled for this scan."
+            },
+            "waf_detected": true,
+            "waf_providers": [
+              "Cloudflare"
+            ],
+            "wafw00f_providers": [],
+            "waf_engine_agreement": "disagree",
+            "cdn_detected": true,
+            "cdn_providers": [
+              "Cloudflare"
+            ],
+            "wappalyzer_technologies": [
+              "Cloudflare"
+            ],
+            "wappalyzer_edge_matches": [
+              {
+                "technology": "Cloudflare",
+                "provider": "Cloudflare",
+                "cdn": true,
+                "waf": true
+              }
+            ],
+            "edge_detection_sources": [
+              "httpx + WappalyzerGo",
+              "wafw00f",
+              "response headers"
+            ],
+            "edge_confidence": "confirmed",
+            "edge_confidence_reason": "Confirmed by httpx + WappalyzerGo, response headers.",
+            "edge_checked": true,
+            "unshielded": false,
+            "proxy_header_evidence": [
+              {
+                "name": "cf-ray",
+                "value": "synthetic-preview"
+              }
+            ],
+            "response_connection_header": null,
+            "reachable": true,
+            "wordpress_detected": false,
+            "plugins_detected": [],
+            "themes_detected": [],
+            "vulnerable_plugins": [],
+            "potentially_vulnerable_themes": [],
+            "plugin_exploits": {},
+            "theme_exploits": {},
+            "searchsploit_usage": {
+              "requested": 0,
+              "executed": 0,
+              "skipped": 0,
+              "components_checked": 0,
+              "workers": 0,
+              "duration": 0,
+              "errors": 0,
+              "disabled": true
+            },
+            "missing_security_headers": [
+              "CSP",
+              "Referrer-Policy",
+              "Permissions-Policy"
+            ],
+            "security_headers_checked": true,
+            "security_headers_present": 3,
+            "security_headers_total": 6,
+            "robots_found": true,
+            "dns_records": [
+              "192.0.2.10"
+            ],
+            "hsts_enabled": true,
+            "http3_supported": false,
+            "http3_compatible": false,
+            "http3_advertised": false,
+            "server_banner": "cloudflare",
+            "server_name": "cloudflare",
+            "server_version": null,
+            "server_evidence": [
+              {
+                "source": "response header",
+                "banner": "cloudflare",
+                "name": "cloudflare",
+                "version": null
+              },
+              {
+                "source": "httpx",
+                "banner": "cloudflare",
+                "name": "cloudflare",
+                "version": null
+              }
+            ],
+            "communication_protocol": "HTTP/2",
+            "communication_protocols": [
+              "HTTP/2",
+              "HTTP/1.1"
+            ],
+            "communication_protocol_evidence": [
+              {
+                "protocol": "HTTP/2",
+                "source": "response status line"
+              },
+              {
+                "protocol": "HTTP/2",
+                "source": "httpx HTTP/2 probe"
+              },
+              {
+                "protocol": "HTTP/1.1",
+                "source": "curl --http1.1 negotiation"
+              },
+              {
+                "protocol": "HTTP/2",
+                "source": "curl --http2 negotiation"
+              }
+            ],
+            "protocol_compatibility": [
+              {
+                "protocol": "HTTP/1.x",
+                "family": "HTTP/1",
+                "status": "supported",
+                "supported": true,
+                "negotiated": "HTTP/1.1",
+                "source": "curl --http1.1 negotiation",
+                "detail": "A forced HTTP/1.x request negotiated HTTP/1.1.",
+                "checked": true,
+                "passive_only": true
+              },
+              {
+                "protocol": "HTTP/2",
+                "family": "HTTP/2",
+                "status": "supported",
+                "supported": true,
+                "negotiated": "HTTP/2",
+                "source": "curl --http2 negotiation",
+                "detail": "A forced HTTP/2 request negotiated HTTP/2.",
+                "checked": true,
+                "passive_only": true
+              },
+              {
+                "protocol": "HTTP/3",
+                "family": "HTTP/3",
+                "status": "not_confirmed",
+                "supported": null,
+                "negotiated": null,
+                "source": "curl --http3-only negotiation",
+                "detail": "Synthetic report: direct HTTP/3 negotiation not confirmed.",
+                "checked": true,
+                "passive_only": true
+              }
+            ],
+            "protocol_compatibility_checked": true,
+            "protocol_compatibility_method": "Forced curl negotiation for HTTP/1.1 and HTTP/2; direct HTTP/3-only negotiation.",
+            "server_dos_assessments": [],
+            "server_dos_affected_count": 0,
+            "server_dos_review_count": 0,
+            "server_dos_catalog_version": "2026-08-09",
+            "server_dos_method": "Passive server-version and confirmed protocol-compatibility correlation; no DoS traffic sent.",
+            "desync_surface": {
+              "front_end_chain": "observed",
+              "front_end_chain_detected": true,
+              "front_end_evidence": [
+                "CDN/WAF edge detected",
+                "cf-ray: synthetic-preview"
+              ],
+              "http1_compatible": true,
+              "http2_compatible": true,
+              "client_connection_reuse": "possible under HTTP/1.1 defaults",
+              "backend_connection_reuse": "not externally observable without a desync sequence",
+              "backend_protocol": "not externally observable",
+              "http2_to_http1_downgrade": "not externally observable",
+              "request_body_consumption": "not tested; confirmation requires a potentially disruptive desync sequence",
+              "early_response_gadget": "not tested",
+              "parser_agreement": "not externally observable from ordinary requests",
+              "active_validation": "not performed; no smuggled prefix or connection-poisoning payload sent"
+            },
+            "desync_assessments": [
+              {
+                "key": "cl0",
+                "name": "CL.0",
+                "requires_protocol": "HTTP/1",
+                "requirements": [
+                  "front end honors Content-Length",
+                  "back end treats the body length as zero",
+                  "connection reuse or tunnelling path"
+                ],
+                "status": "review",
+                "reason": "HTTP/1 compatibility is confirmed, but parser and back-end behavior require controlled validation.",
+                "protocol_compatible": true,
+                "requirement_evidence": [
+                  {
+                    "requirement": "front end honors Content-Length",
+                    "status": "not tested",
+                    "evidence": "not tested; confirmation requires a potentially disruptive desync sequence"
+                  },
+                  {
+                    "requirement": "back end treats the body length as zero",
+                    "status": "not tested",
+                    "evidence": "not tested; confirmation requires a potentially disruptive desync sequence"
+                  },
+                  {
+                    "requirement": "connection reuse or tunnelling path",
+                    "status": "unknown",
+                    "evidence": "not externally observable without a desync sequence"
+                  }
+                ],
+                "unverified_requirements": [
+                  "front end honors Content-Length",
+                  "back end treats the body length as zero",
+                  "connection reuse or tunnelling path"
+                ],
+                "active_validation": false
+              },
+              {
+                "key": "zero-cl",
+                "name": "0.CL",
+                "requires_protocol": "HTTP/1",
+                "requirements": [
+                  "front end treats the body length as zero",
+                  "back end honors Content-Length",
+                  "early-response gadget or double desync"
+                ],
+                "status": "review",
+                "reason": "HTTP/1 compatibility is confirmed, but parser and back-end behavior require controlled validation.",
+                "protocol_compatible": true,
+                "requirement_evidence": [
+                  {
+                    "requirement": "front end treats the body length as zero",
+                    "status": "not tested",
+                    "evidence": "not tested; confirmation requires a potentially disruptive desync sequence"
+                  },
+                  {
+                    "requirement": "back end honors Content-Length",
+                    "status": "not tested",
+                    "evidence": "not tested; confirmation requires a potentially disruptive desync sequence"
+                  },
+                  {
+                    "requirement": "early-response gadget or double desync",
+                    "status": "not tested",
+                    "evidence": "A safe ordinary request cannot confirm early-response/body-consumption behavior."
+                  }
+                ],
+                "unverified_requirements": [
+                  "front end treats the body length as zero",
+                  "back end honors Content-Length",
+                  "early-response gadget or double desync"
+                ],
+                "active_validation": false
+              },
+              {
+                "key": "cl-te",
+                "name": "CL.TE / TE.CL / TE.TE",
+                "requires_protocol": "HTTP/1",
+                "requirements": [
+                  "multi-hop HTTP chain",
+                  "front/back-end framing parser disagreement",
+                  "reused connection or tunnelling path"
+                ],
+                "status": "review",
+                "reason": "HTTP/1 compatibility is confirmed, but parser and back-end behavior require controlled validation.",
+                "protocol_compatible": true,
+                "requirement_evidence": [
+                  {
+                    "requirement": "multi-hop HTTP chain",
+                    "status": "observed",
+                    "evidence": "CDN/WAF edge detected; cf-ray: synthetic-preview"
+                  },
+                  {
+                    "requirement": "front/back-end framing parser disagreement",
+                    "status": "not tested",
+                    "evidence": "not tested; confirmation requires a potentially disruptive desync sequence"
+                  },
+                  {
+                    "requirement": "reused connection or tunnelling path",
+                    "status": "unknown",
+                    "evidence": "not externally observable without a desync sequence"
+                  }
+                ],
+                "unverified_requirements": [
+                  "front/back-end framing parser disagreement",
+                  "reused connection or tunnelling path"
+                ],
+                "active_validation": false
+              },
+              {
+                "key": "h2-zero",
+                "name": "H2.0",
+                "requires_protocol": "HTTP/2",
+                "requirements": [
+                  "HTTP/2 accepted at the front end",
+                  "downgrade to HTTP/1 upstream",
+                  "back end treats the request body length as zero"
+                ],
+                "status": "review",
+                "reason": "HTTP/2 compatibility is confirmed, but parser and back-end behavior require controlled validation.",
+                "protocol_compatible": true,
+                "requirement_evidence": [
+                  {
+                    "requirement": "HTTP/2 accepted at the front end",
+                    "status": "confirmed",
+                    "evidence": "Dedicated HTTP/2 negotiation result."
+                  },
+                  {
+                    "requirement": "downgrade to HTTP/1 upstream",
+                    "status": "unknown",
+                    "evidence": "not externally observable"
+                  },
+                  {
+                    "requirement": "back end treats the request body length as zero",
+                    "status": "not tested",
+                    "evidence": "not tested; confirmation requires a potentially disruptive desync sequence"
+                  }
+                ],
+                "unverified_requirements": [
+                  "downgrade to HTTP/1 upstream",
+                  "back end treats the request body length as zero"
+                ],
+                "active_validation": false
+              },
+              {
+                "key": "h2-cl",
+                "name": "H2.CL / H2.TE",
+                "requires_protocol": "HTTP/2",
+                "requirements": [
+                  "HTTP/2 accepted at the front end",
+                  "HTTP/2-to-HTTP/1 downgrade",
+                  "unsafe Content-Length or Transfer-Encoding reconstruction"
+                ],
+                "status": "review",
+                "reason": "HTTP/2 compatibility is confirmed, but parser and back-end behavior require controlled validation.",
+                "protocol_compatible": true,
+                "requirement_evidence": [
+                  {
+                    "requirement": "HTTP/2 accepted at the front end",
+                    "status": "confirmed",
+                    "evidence": "Dedicated HTTP/2 negotiation result."
+                  },
+                  {
+                    "requirement": "HTTP/2-to-HTTP/1 downgrade",
+                    "status": "unknown",
+                    "evidence": "not externally observable"
+                  },
+                  {
+                    "requirement": "unsafe Content-Length or Transfer-Encoding reconstruction",
+                    "status": "not tested",
+                    "evidence": "not tested; confirmation requires a potentially disruptive desync sequence"
+                  }
+                ],
+                "unverified_requirements": [
+                  "HTTP/2-to-HTTP/1 downgrade",
+                  "unsafe Content-Length or Transfer-Encoding reconstruction"
+                ],
+                "active_validation": false
+              },
+              {
+                "key": "client-side",
+                "name": "Client-side desync",
+                "requires_protocol": "HTTP/1",
+                "requirements": [
+                  "browser-compatible request reaches the endpoint",
+                  "server responds without consuming the body",
+                  "client connection remains reusable"
+                ],
+                "status": "review",
+                "reason": "HTTP/1 compatibility is confirmed, but parser and back-end behavior require controlled validation.",
+                "protocol_compatible": true,
+                "requirement_evidence": [
+                  {
+                    "requirement": "browser-compatible request reaches the endpoint",
+                    "status": "unknown",
+                    "evidence": "Browser delivery, CORS, redirect, and credential behavior were not tested."
+                  },
+                  {
+                    "requirement": "server responds without consuming the body",
+                    "status": "not tested",
+                    "evidence": "A safe ordinary request cannot confirm early-response/body-consumption behavior."
+                  },
+                  {
+                    "requirement": "client connection remains reusable",
+                    "status": "possible",
+                    "evidence": "possible under HTTP/1.1 defaults"
+                  }
+                ],
+                "unverified_requirements": [
+                  "browser-compatible request reaches the endpoint",
+                  "server responds without consuming the body",
+                  "client connection remains reusable"
+                ],
+                "active_validation": false
+              },
+              {
+                "key": "pause-based",
+                "name": "Pause-based CL.0",
+                "requires_protocol": "HTTP/1",
+                "requirements": [
+                  "early server response before the request is complete",
+                  "connection remains reusable",
+                  "follow-up request can be influenced"
+                ],
+                "status": "review",
+                "reason": "HTTP/1 compatibility is confirmed, but parser and back-end behavior require controlled validation.",
+                "protocol_compatible": true,
+                "requirement_evidence": [
+                  {
+                    "requirement": "early server response before the request is complete",
+                    "status": "not tested",
+                    "evidence": "A safe ordinary request cannot confirm early-response/body-consumption behavior."
+                  },
+                  {
+                    "requirement": "connection remains reusable",
+                    "status": "unknown",
+                    "evidence": "not externally observable without a desync sequence"
+                  },
+                  {
+                    "requirement": "follow-up request can be influenced",
+                    "status": "unknown",
+                    "evidence": "Requires deployment or controlled staging evidence."
+                  }
+                ],
+                "unverified_requirements": [
+                  "early server response before the request is complete",
+                  "connection remains reusable",
+                  "follow-up request can be influenced"
+                ],
+                "active_validation": false
+              }
+            ],
+            "desync_version_advisories": [],
+            "desync_version_match_count": 0,
+            "desync_review_count": 7,
+            "desync_catalog_version": "2026-08-09",
+            "desync_method": "Safe prerequisite and version correlation only; no request-smuggling payload or connection poisoning.",
+            "desync_active_validation": false,
+            "xmlrpc_accessible": false,
+            "risk_score": 15,
+            "scan_status": "complete",
+            "wordpress_check_status": "not_run",
+            "scan_usage": {
+              "tools_run": 8,
+              "tool_workers": 8,
+              "tool_errors": 0,
+              "duration": 8.2
+            }
+          }
+        },
+        {
+          "lead_id": "demo-docs",
+          "url": "https://docs.example.org/",
+          "analysis": {
+            "analysis_version": 10,
+            "wordpress_checks_enabled": false,
+            "wordpress_versions": [],
+            "target_version_matches": [],
+            "target_version_detected": false,
+            "wordpress_version_check": {
+              "used": false,
+              "wordpress_detected": false,
+              "versions": [],
+              "affected": false,
+              "summary": "WordPress checks were disabled for this scan."
+            },
+            "waf_detected": false,
+            "waf_providers": [],
+            "wafw00f_providers": [],
+            "waf_engine_agreement": "agree",
+            "cdn_detected": false,
+            "cdn_providers": [],
+            "wappalyzer_technologies": [
+              "nginx"
+            ],
+            "wappalyzer_edge_matches": [],
+            "edge_detection_sources": [
+              "httpx + WappalyzerGo",
+              "wafw00f",
+              "response headers"
+            ],
+            "edge_confidence": "negative_consensus",
+            "edge_confidence_reason": "httpx/WappalyzerGo and wafw00f both completed without an edge signal.",
+            "edge_checked": true,
+            "unshielded": true,
+            "proxy_header_evidence": [],
+            "response_connection_header": null,
+            "reachable": true,
+            "wordpress_detected": false,
+            "plugins_detected": [],
+            "themes_detected": [],
+            "vulnerable_plugins": [],
+            "potentially_vulnerable_themes": [],
+            "plugin_exploits": {},
+            "theme_exploits": {},
+            "searchsploit_usage": {
+              "requested": 0,
+              "executed": 0,
+              "skipped": 0,
+              "components_checked": 0,
+              "workers": 0,
+              "duration": 0,
+              "errors": 0,
+              "disabled": true
+            },
+            "missing_security_headers": [],
+            "security_headers_checked": true,
+            "security_headers_present": 6,
+            "security_headers_total": 6,
+            "robots_found": true,
+            "dns_records": [
+              "198.51.100.20"
+            ],
+            "hsts_enabled": true,
+            "http3_supported": false,
+            "http3_compatible": false,
+            "http3_advertised": false,
+            "server_banner": "nginx",
+            "server_name": "nginx",
+            "server_version": null,
+            "server_evidence": [
+              {
+                "source": "response header",
+                "banner": "nginx",
+                "name": "nginx",
+                "version": null
+              },
+              {
+                "source": "httpx",
+                "banner": "nginx",
+                "name": "nginx",
+                "version": null
+              }
+            ],
+            "communication_protocol": "HTTP/2",
+            "communication_protocols": [
+              "HTTP/2",
+              "HTTP/1.1"
+            ],
+            "communication_protocol_evidence": [
+              {
+                "protocol": "HTTP/2",
+                "source": "response status line"
+              },
+              {
+                "protocol": "HTTP/2",
+                "source": "httpx HTTP/2 probe"
+              },
+              {
+                "protocol": "HTTP/1.1",
+                "source": "curl --http1.1 negotiation"
+              },
+              {
+                "protocol": "HTTP/2",
+                "source": "curl --http2 negotiation"
+              }
+            ],
+            "protocol_compatibility": [
+              {
+                "protocol": "HTTP/1.x",
+                "family": "HTTP/1",
+                "status": "supported",
+                "supported": true,
+                "negotiated": "HTTP/1.1",
+                "source": "curl --http1.1 negotiation",
+                "detail": "A forced HTTP/1.x request negotiated HTTP/1.1.",
+                "checked": true,
+                "passive_only": true
+              },
+              {
+                "protocol": "HTTP/2",
+                "family": "HTTP/2",
+                "status": "supported",
+                "supported": true,
+                "negotiated": "HTTP/2",
+                "source": "curl --http2 negotiation",
+                "detail": "A forced HTTP/2 request negotiated HTTP/2.",
+                "checked": true,
+                "passive_only": true
+              },
+              {
+                "protocol": "HTTP/3",
+                "family": "HTTP/3",
+                "status": "not_confirmed",
+                "supported": null,
+                "negotiated": null,
+                "source": "curl --http3-only negotiation",
+                "detail": "Synthetic report: direct HTTP/3 negotiation not confirmed.",
+                "checked": true,
+                "passive_only": true
+              }
+            ],
+            "protocol_compatibility_checked": true,
+            "protocol_compatibility_method": "Forced curl negotiation for HTTP/1.1 and HTTP/2; direct HTTP/3-only negotiation.",
+            "server_dos_assessments": [
+              {
+                "key": "http2-bomb-nginx",
+                "name": "HTTP/2 Bomb",
+                "cve": null,
+                "attack_type": "HPACK amplification + slow HTTP/2 flow-control stall",
+                "severity": "high",
+                "status": "review",
+                "reason": "Needs verification of an exact server version.",
+                "server_product": "nginx",
+                "server_version": null,
+                "affected_ranges": [
+                  "0.0.0\u20131.29.7"
+                ],
+                "requires_protocol": "HTTP/2",
+                "protocol_observed": true,
+                "fixed_in": "nginx 1.29.8",
+                "amplification": "~70:1",
+                "demo_impact": "32 GB in ~45s (disclosure test)",
+                "source": "Red Hat HTTP/2 Bomb bulletin; no nginx-specific CVE assigned",
+                "source_url": "https://access.redhat.com/security/vulnerabilities/RHSB-2026-007",
+                "catalog_version": "2026-08-09",
+                "passive_only": true
+              },
+              {
+                "key": "rapid-reset-review",
+                "name": "HTTP/2 Rapid Reset",
+                "cve": "CVE-2023-44487",
+                "attack_type": "Rapid RST_STREAM request cancellation causing asymmetric server work",
+                "severity": "high",
+                "status": "review",
+                "reason": "HTTP/2 support is observed, but banner/version alone cannot verify mitigation.",
+                "server_product": "nginx",
+                "server_version": null,
+                "affected_ranges": [],
+                "requires_protocol": "HTTP/2",
+                "protocol_observed": true,
+                "fixed_in": "Vendor/library and traffic-control dependent; verify deployed mitigation",
+                "amplification": null,
+                "demo_impact": null,
+                "source": "CISA HTTP/2 Rapid Reset advisory",
+                "source_url": "https://www.cisa.gov/news-events/alerts/2023/10/10/http2-rapid-reset-vulnerability-cve-2023-44487",
+                "catalog_version": "2026-08-09",
+                "passive_only": true
+              },
+              {
+                "key": "slowloris-review",
+                "name": "Slowloris / Slow HTTP Headers",
+                "cve": null,
+                "attack_type": "Slow partial HTTP requests retain connection or worker resources",
+                "severity": "review",
+                "status": "review",
+                "reason": "A server banner cannot establish Slowloris vulnerability; configuration review is required.",
+                "server_product": "nginx",
+                "server_version": null,
+                "affected_ranges": [],
+                "requires_protocol": "HTTP/1",
+                "protocol_observed": true,
+                "fixed_in": "Configuration-dependent: verify header/body timeouts, connection limits, and edge protection",
+                "amplification": null,
+                "demo_impact": null,
+                "source": "Apache HTTP Server security tips",
+                "source_url": "https://httpd.apache.org/docs/2.4/misc/security_tips.html#dos",
+                "catalog_version": "2026-08-09",
+                "passive_only": true
+              }
+            ],
+            "server_dos_affected_count": 0,
+            "server_dos_review_count": 3,
+            "server_dos_catalog_version": "2026-08-09",
+            "server_dos_method": "Passive server-version and confirmed protocol-compatibility correlation; no DoS traffic sent.",
+            "desync_surface": {
+              "front_end_chain": "not observed externally",
+              "front_end_chain_detected": false,
+              "front_end_evidence": [],
+              "http1_compatible": true,
+              "http2_compatible": true,
+              "client_connection_reuse": "possible under HTTP/1.1 defaults",
+              "backend_connection_reuse": "not externally observable without a desync sequence",
+              "backend_protocol": "not externally observable",
+              "http2_to_http1_downgrade": "not externally observable",
+              "request_body_consumption": "not tested; confirmation requires a potentially disruptive desync sequence",
+              "early_response_gadget": "not tested",
+              "parser_agreement": "not externally observable from ordinary requests",
+              "active_validation": "not performed; no smuggled prefix or connection-poisoning payload sent"
+            },
+            "desync_assessments": [
+              {
+                "key": "cl0",
+                "name": "CL.0",
+                "requires_protocol": "HTTP/1",
+                "requirements": [
+                  "front end honors Content-Length",
+                  "back end treats the body length as zero",
+                  "connection reuse or tunnelling path"
+                ],
+                "status": "review",
+                "reason": "HTTP/1 compatibility is confirmed, but parser and back-end behavior require controlled validation.",
+                "protocol_compatible": true,
+                "requirement_evidence": [
+                  {
+                    "requirement": "front end honors Content-Length",
+                    "status": "not tested",
+                    "evidence": "not tested; confirmation requires a potentially disruptive desync sequence"
+                  },
+                  {
+                    "requirement": "back end treats the body length as zero",
+                    "status": "not tested",
+                    "evidence": "not tested; confirmation requires a potentially disruptive desync sequence"
+                  },
+                  {
+                    "requirement": "connection reuse or tunnelling path",
+                    "status": "unknown",
+                    "evidence": "not externally observable without a desync sequence"
+                  }
+                ],
+                "unverified_requirements": [
+                  "front end honors Content-Length",
+                  "back end treats the body length as zero",
+                  "connection reuse or tunnelling path"
+                ],
+                "active_validation": false
+              },
+              {
+                "key": "zero-cl",
+                "name": "0.CL",
+                "requires_protocol": "HTTP/1",
+                "requirements": [
+                  "front end treats the body length as zero",
+                  "back end honors Content-Length",
+                  "early-response gadget or double desync"
+                ],
+                "status": "review",
+                "reason": "HTTP/1 compatibility is confirmed, but parser and back-end behavior require controlled validation.",
+                "protocol_compatible": true,
+                "requirement_evidence": [
+                  {
+                    "requirement": "front end treats the body length as zero",
+                    "status": "not tested",
+                    "evidence": "not tested; confirmation requires a potentially disruptive desync sequence"
+                  },
+                  {
+                    "requirement": "back end honors Content-Length",
+                    "status": "not tested",
+                    "evidence": "not tested; confirmation requires a potentially disruptive desync sequence"
+                  },
+                  {
+                    "requirement": "early-response gadget or double desync",
+                    "status": "not tested",
+                    "evidence": "A safe ordinary request cannot confirm early-response/body-consumption behavior."
+                  }
+                ],
+                "unverified_requirements": [
+                  "front end treats the body length as zero",
+                  "back end honors Content-Length",
+                  "early-response gadget or double desync"
+                ],
+                "active_validation": false
+              },
+              {
+                "key": "cl-te",
+                "name": "CL.TE / TE.CL / TE.TE",
+                "requires_protocol": "HTTP/1",
+                "requirements": [
+                  "multi-hop HTTP chain",
+                  "front/back-end framing parser disagreement",
+                  "reused connection or tunnelling path"
+                ],
+                "status": "review",
+                "reason": "HTTP/1 compatibility is confirmed, but parser and back-end behavior require controlled validation.",
+                "protocol_compatible": true,
+                "requirement_evidence": [
+                  {
+                    "requirement": "multi-hop HTTP chain",
+                    "status": "unknown",
+                    "evidence": "No proxy header or edge fingerprint was exposed."
+                  },
+                  {
+                    "requirement": "front/back-end framing parser disagreement",
+                    "status": "not tested",
+                    "evidence": "not tested; confirmation requires a potentially disruptive desync sequence"
+                  },
+                  {
+                    "requirement": "reused connection or tunnelling path",
+                    "status": "unknown",
+                    "evidence": "not externally observable without a desync sequence"
+                  }
+                ],
+                "unverified_requirements": [
+                  "multi-hop HTTP chain",
+                  "front/back-end framing parser disagreement",
+                  "reused connection or tunnelling path"
+                ],
+                "active_validation": false
+              },
+              {
+                "key": "h2-zero",
+                "name": "H2.0",
+                "requires_protocol": "HTTP/2",
+                "requirements": [
+                  "HTTP/2 accepted at the front end",
+                  "downgrade to HTTP/1 upstream",
+                  "back end treats the request body length as zero"
+                ],
+                "status": "review",
+                "reason": "HTTP/2 compatibility is confirmed, but parser and back-end behavior require controlled validation.",
+                "protocol_compatible": true,
+                "requirement_evidence": [
+                  {
+                    "requirement": "HTTP/2 accepted at the front end",
+                    "status": "confirmed",
+                    "evidence": "Dedicated HTTP/2 negotiation result."
+                  },
+                  {
+                    "requirement": "downgrade to HTTP/1 upstream",
+                    "status": "unknown",
+                    "evidence": "not externally observable"
+                  },
+                  {
+                    "requirement": "back end treats the request body length as zero",
+                    "status": "not tested",
+                    "evidence": "not tested; confirmation requires a potentially disruptive desync sequence"
+                  }
+                ],
+                "unverified_requirements": [
+                  "downgrade to HTTP/1 upstream",
+                  "back end treats the request body length as zero"
+                ],
+                "active_validation": false
+              },
+              {
+                "key": "h2-cl",
+                "name": "H2.CL / H2.TE",
+                "requires_protocol": "HTTP/2",
+                "requirements": [
+                  "HTTP/2 accepted at the front end",
+                  "HTTP/2-to-HTTP/1 downgrade",
+                  "unsafe Content-Length or Transfer-Encoding reconstruction"
+                ],
+                "status": "review",
+                "reason": "HTTP/2 compatibility is confirmed, but parser and back-end behavior require controlled validation.",
+                "protocol_compatible": true,
+                "requirement_evidence": [
+                  {
+                    "requirement": "HTTP/2 accepted at the front end",
+                    "status": "confirmed",
+                    "evidence": "Dedicated HTTP/2 negotiation result."
+                  },
+                  {
+                    "requirement": "HTTP/2-to-HTTP/1 downgrade",
+                    "status": "unknown",
+                    "evidence": "not externally observable"
+                  },
+                  {
+                    "requirement": "unsafe Content-Length or Transfer-Encoding reconstruction",
+                    "status": "not tested",
+                    "evidence": "not tested; confirmation requires a potentially disruptive desync sequence"
+                  }
+                ],
+                "unverified_requirements": [
+                  "HTTP/2-to-HTTP/1 downgrade",
+                  "unsafe Content-Length or Transfer-Encoding reconstruction"
+                ],
+                "active_validation": false
+              },
+              {
+                "key": "client-side",
+                "name": "Client-side desync",
+                "requires_protocol": "HTTP/1",
+                "requirements": [
+                  "browser-compatible request reaches the endpoint",
+                  "server responds without consuming the body",
+                  "client connection remains reusable"
+                ],
+                "status": "review",
+                "reason": "HTTP/1 compatibility is confirmed, but parser and back-end behavior require controlled validation.",
+                "protocol_compatible": true,
+                "requirement_evidence": [
+                  {
+                    "requirement": "browser-compatible request reaches the endpoint",
+                    "status": "unknown",
+                    "evidence": "Browser delivery, CORS, redirect, and credential behavior were not tested."
+                  },
+                  {
+                    "requirement": "server responds without consuming the body",
+                    "status": "not tested",
+                    "evidence": "A safe ordinary request cannot confirm early-response/body-consumption behavior."
+                  },
+                  {
+                    "requirement": "client connection remains reusable",
+                    "status": "possible",
+                    "evidence": "possible under HTTP/1.1 defaults"
+                  }
+                ],
+                "unverified_requirements": [
+                  "browser-compatible request reaches the endpoint",
+                  "server responds without consuming the body",
+                  "client connection remains reusable"
+                ],
+                "active_validation": false
+              },
+              {
+                "key": "pause-based",
+                "name": "Pause-based CL.0",
+                "requires_protocol": "HTTP/1",
+                "requirements": [
+                  "early server response before the request is complete",
+                  "connection remains reusable",
+                  "follow-up request can be influenced"
+                ],
+                "status": "review",
+                "reason": "HTTP/1 compatibility is confirmed, but parser and back-end behavior require controlled validation.",
+                "protocol_compatible": true,
+                "requirement_evidence": [
+                  {
+                    "requirement": "early server response before the request is complete",
+                    "status": "not tested",
+                    "evidence": "A safe ordinary request cannot confirm early-response/body-consumption behavior."
+                  },
+                  {
+                    "requirement": "connection remains reusable",
+                    "status": "unknown",
+                    "evidence": "not externally observable without a desync sequence"
+                  },
+                  {
+                    "requirement": "follow-up request can be influenced",
+                    "status": "unknown",
+                    "evidence": "Requires deployment or controlled staging evidence."
+                  }
+                ],
+                "unverified_requirements": [
+                  "early server response before the request is complete",
+                  "connection remains reusable",
+                  "follow-up request can be influenced"
+                ],
+                "active_validation": false
+              }
+            ],
+            "desync_version_advisories": [],
+            "desync_version_match_count": 0,
+            "desync_review_count": 7,
+            "desync_catalog_version": "2026-08-09",
+            "desync_method": "Safe prerequisite and version correlation only; no request-smuggling payload or connection poisoning.",
+            "desync_active_validation": false,
+            "xmlrpc_accessible": false,
+            "risk_score": 35,
+            "scan_status": "complete",
+            "wordpress_check_status": "not_run",
+            "scan_usage": {
+              "tools_run": 8,
+              "tool_workers": 8,
+              "tool_errors": 0,
+              "duration": 8.2
+            }
+          }
+        },
+        {
+          "lead_id": "demo-status",
+          "url": "https://status.example.net/",
+          "analysis": {
+            "analysis_version": 10,
+            "wordpress_checks_enabled": false,
+            "wordpress_versions": [],
+            "target_version_matches": [],
+            "target_version_detected": false,
+            "wordpress_version_check": {
+              "used": false,
+              "wordpress_detected": false,
+              "versions": [],
+              "affected": false,
+              "summary": "WordPress checks were disabled for this scan."
+            },
+            "waf_detected": false,
+            "waf_providers": [],
+            "wafw00f_providers": [],
+            "waf_engine_agreement": "agree",
+            "cdn_detected": false,
+            "cdn_providers": [],
+            "wappalyzer_technologies": [
+              "nginx"
+            ],
+            "wappalyzer_edge_matches": [],
+            "edge_detection_sources": [
+              "httpx + WappalyzerGo",
+              "wafw00f",
+              "response headers"
+            ],
+            "edge_confidence": "negative_consensus",
+            "edge_confidence_reason": "httpx/WappalyzerGo and wafw00f both completed without an edge signal.",
+            "edge_checked": true,
+            "unshielded": true,
+            "proxy_header_evidence": [],
+            "response_connection_header": null,
+            "reachable": true,
+            "wordpress_detected": false,
+            "plugins_detected": [],
+            "themes_detected": [],
+            "vulnerable_plugins": [],
+            "potentially_vulnerable_themes": [],
+            "plugin_exploits": {},
+            "theme_exploits": {},
+            "searchsploit_usage": {
+              "requested": 0,
+              "executed": 0,
+              "skipped": 0,
+              "components_checked": 0,
+              "workers": 0,
+              "duration": 0,
+              "errors": 0,
+              "disabled": true
+            },
+            "missing_security_headers": [
+              "CSP",
+              "X-Content-Type-Options",
+              "X-Frame-Options",
+              "Referrer-Policy",
+              "Permissions-Policy"
+            ],
+            "security_headers_checked": true,
+            "security_headers_present": 1,
+            "security_headers_total": 6,
+            "robots_found": true,
+            "dns_records": [
+              "203.0.113.30"
+            ],
+            "hsts_enabled": true,
+            "http3_supported": false,
+            "http3_compatible": false,
+            "http3_advertised": false,
+            "server_banner": "Caddy",
+            "server_name": "Caddy",
+            "server_version": null,
+            "server_evidence": [
+              {
+                "source": "response header",
+                "banner": "Caddy",
+                "name": "Caddy",
+                "version": null
+              },
+              {
+                "source": "httpx",
+                "banner": "Caddy",
+                "name": "Caddy",
+                "version": null
+              }
+            ],
+            "communication_protocol": "HTTP/2",
+            "communication_protocols": [
+              "HTTP/2",
+              "HTTP/1.1"
+            ],
+            "communication_protocol_evidence": [
+              {
+                "protocol": "HTTP/2",
+                "source": "response status line"
+              },
+              {
+                "protocol": "HTTP/2",
+                "source": "httpx HTTP/2 probe"
+              },
+              {
+                "protocol": "HTTP/1.1",
+                "source": "curl --http1.1 negotiation"
+              },
+              {
+                "protocol": "HTTP/2",
+                "source": "curl --http2 negotiation"
+              }
+            ],
+            "protocol_compatibility": [
+              {
+                "protocol": "HTTP/1.x",
+                "family": "HTTP/1",
+                "status": "supported",
+                "supported": true,
+                "negotiated": "HTTP/1.1",
+                "source": "curl --http1.1 negotiation",
+                "detail": "A forced HTTP/1.x request negotiated HTTP/1.1.",
+                "checked": true,
+                "passive_only": true
+              },
+              {
+                "protocol": "HTTP/2",
+                "family": "HTTP/2",
+                "status": "supported",
+                "supported": true,
+                "negotiated": "HTTP/2",
+                "source": "curl --http2 negotiation",
+                "detail": "A forced HTTP/2 request negotiated HTTP/2.",
+                "checked": true,
+                "passive_only": true
+              },
+              {
+                "protocol": "HTTP/3",
+                "family": "HTTP/3",
+                "status": "not_confirmed",
+                "supported": null,
+                "negotiated": null,
+                "source": "curl --http3-only negotiation",
+                "detail": "Synthetic report: direct HTTP/3 negotiation not confirmed.",
+                "checked": true,
+                "passive_only": true
+              }
+            ],
+            "protocol_compatibility_checked": true,
+            "protocol_compatibility_method": "Forced curl negotiation for HTTP/1.1 and HTTP/2; direct HTTP/3-only negotiation.",
+            "server_dos_assessments": [
+              {
+                "key": "rapid-reset-review",
+                "name": "HTTP/2 Rapid Reset",
+                "cve": "CVE-2023-44487",
+                "attack_type": "Rapid RST_STREAM request cancellation causing asymmetric server work",
+                "severity": "high",
+                "status": "review",
+                "reason": "HTTP/2 support is observed, but banner/version alone cannot verify mitigation.",
+                "server_product": "caddy",
+                "server_version": null,
+                "affected_ranges": [],
+                "requires_protocol": "HTTP/2",
+                "protocol_observed": true,
+                "fixed_in": "Vendor/library and traffic-control dependent; verify deployed mitigation",
+                "amplification": null,
+                "demo_impact": null,
+                "source": "CISA HTTP/2 Rapid Reset advisory",
+                "source_url": "https://www.cisa.gov/news-events/alerts/2023/10/10/http2-rapid-reset-vulnerability-cve-2023-44487",
+                "catalog_version": "2026-08-09",
+                "passive_only": true
+              },
+              {
+                "key": "slowloris-review",
+                "name": "Slowloris / Slow HTTP Headers",
+                "cve": null,
+                "attack_type": "Slow partial HTTP requests retain connection or worker resources",
+                "severity": "review",
+                "status": "review",
+                "reason": "A server banner cannot establish Slowloris vulnerability; configuration review is required.",
+                "server_product": "caddy",
+                "server_version": null,
+                "affected_ranges": [],
+                "requires_protocol": "HTTP/1",
+                "protocol_observed": true,
+                "fixed_in": "Configuration-dependent: verify header/body timeouts, connection limits, and edge protection",
+                "amplification": null,
+                "demo_impact": null,
+                "source": "Apache HTTP Server security tips",
+                "source_url": "https://httpd.apache.org/docs/2.4/misc/security_tips.html#dos",
+                "catalog_version": "2026-08-09",
+                "passive_only": true
+              }
+            ],
+            "server_dos_affected_count": 0,
+            "server_dos_review_count": 2,
+            "server_dos_catalog_version": "2026-08-09",
+            "server_dos_method": "Passive server-version and confirmed protocol-compatibility correlation; no DoS traffic sent.",
+            "desync_surface": {
+              "front_end_chain": "not observed externally",
+              "front_end_chain_detected": false,
+              "front_end_evidence": [],
+              "http1_compatible": true,
+              "http2_compatible": true,
+              "client_connection_reuse": "possible under HTTP/1.1 defaults",
+              "backend_connection_reuse": "not externally observable without a desync sequence",
+              "backend_protocol": "not externally observable",
+              "http2_to_http1_downgrade": "not externally observable",
+              "request_body_consumption": "not tested; confirmation requires a potentially disruptive desync sequence",
+              "early_response_gadget": "not tested",
+              "parser_agreement": "not externally observable from ordinary requests",
+              "active_validation": "not performed; no smuggled prefix or connection-poisoning payload sent"
+            },
+            "desync_assessments": [
+              {
+                "key": "cl0",
+                "name": "CL.0",
+                "requires_protocol": "HTTP/1",
+                "requirements": [
+                  "front end honors Content-Length",
+                  "back end treats the body length as zero",
+                  "connection reuse or tunnelling path"
+                ],
+                "status": "review",
+                "reason": "HTTP/1 compatibility is confirmed, but parser and back-end behavior require controlled validation.",
+                "protocol_compatible": true,
+                "requirement_evidence": [
+                  {
+                    "requirement": "front end honors Content-Length",
+                    "status": "not tested",
+                    "evidence": "not tested; confirmation requires a potentially disruptive desync sequence"
+                  },
+                  {
+                    "requirement": "back end treats the body length as zero",
+                    "status": "not tested",
+                    "evidence": "not tested; confirmation requires a potentially disruptive desync sequence"
+                  },
+                  {
+                    "requirement": "connection reuse or tunnelling path",
+                    "status": "unknown",
+                    "evidence": "not externally observable without a desync sequence"
+                  }
+                ],
+                "unverified_requirements": [
+                  "front end honors Content-Length",
+                  "back end treats the body length as zero",
+                  "connection reuse or tunnelling path"
+                ],
+                "active_validation": false
+              },
+              {
+                "key": "zero-cl",
+                "name": "0.CL",
+                "requires_protocol": "HTTP/1",
+                "requirements": [
+                  "front end treats the body length as zero",
+                  "back end honors Content-Length",
+                  "early-response gadget or double desync"
+                ],
+                "status": "review",
+                "reason": "HTTP/1 compatibility is confirmed, but parser and back-end behavior require controlled validation.",
+                "protocol_compatible": true,
+                "requirement_evidence": [
+                  {
+                    "requirement": "front end treats the body length as zero",
+                    "status": "not tested",
+                    "evidence": "not tested; confirmation requires a potentially disruptive desync sequence"
+                  },
+                  {
+                    "requirement": "back end honors Content-Length",
+                    "status": "not tested",
+                    "evidence": "not tested; confirmation requires a potentially disruptive desync sequence"
+                  },
+                  {
+                    "requirement": "early-response gadget or double desync",
+                    "status": "not tested",
+                    "evidence": "A safe ordinary request cannot confirm early-response/body-consumption behavior."
+                  }
+                ],
+                "unverified_requirements": [
+                  "front end treats the body length as zero",
+                  "back end honors Content-Length",
+                  "early-response gadget or double desync"
+                ],
+                "active_validation": false
+              },
+              {
+                "key": "cl-te",
+                "name": "CL.TE / TE.CL / TE.TE",
+                "requires_protocol": "HTTP/1",
+                "requirements": [
+                  "multi-hop HTTP chain",
+                  "front/back-end framing parser disagreement",
+                  "reused connection or tunnelling path"
+                ],
+                "status": "review",
+                "reason": "HTTP/1 compatibility is confirmed, but parser and back-end behavior require controlled validation.",
+                "protocol_compatible": true,
+                "requirement_evidence": [
+                  {
+                    "requirement": "multi-hop HTTP chain",
+                    "status": "unknown",
+                    "evidence": "No proxy header or edge fingerprint was exposed."
+                  },
+                  {
+                    "requirement": "front/back-end framing parser disagreement",
+                    "status": "not tested",
+                    "evidence": "not tested; confirmation requires a potentially disruptive desync sequence"
+                  },
+                  {
+                    "requirement": "reused connection or tunnelling path",
+                    "status": "unknown",
+                    "evidence": "not externally observable without a desync sequence"
+                  }
+                ],
+                "unverified_requirements": [
+                  "multi-hop HTTP chain",
+                  "front/back-end framing parser disagreement",
+                  "reused connection or tunnelling path"
+                ],
+                "active_validation": false
+              },
+              {
+                "key": "h2-zero",
+                "name": "H2.0",
+                "requires_protocol": "HTTP/2",
+                "requirements": [
+                  "HTTP/2 accepted at the front end",
+                  "downgrade to HTTP/1 upstream",
+                  "back end treats the request body length as zero"
+                ],
+                "status": "review",
+                "reason": "HTTP/2 compatibility is confirmed, but parser and back-end behavior require controlled validation.",
+                "protocol_compatible": true,
+                "requirement_evidence": [
+                  {
+                    "requirement": "HTTP/2 accepted at the front end",
+                    "status": "confirmed",
+                    "evidence": "Dedicated HTTP/2 negotiation result."
+                  },
+                  {
+                    "requirement": "downgrade to HTTP/1 upstream",
+                    "status": "unknown",
+                    "evidence": "not externally observable"
+                  },
+                  {
+                    "requirement": "back end treats the request body length as zero",
+                    "status": "not tested",
+                    "evidence": "not tested; confirmation requires a potentially disruptive desync sequence"
+                  }
+                ],
+                "unverified_requirements": [
+                  "downgrade to HTTP/1 upstream",
+                  "back end treats the request body length as zero"
+                ],
+                "active_validation": false
+              },
+              {
+                "key": "h2-cl",
+                "name": "H2.CL / H2.TE",
+                "requires_protocol": "HTTP/2",
+                "requirements": [
+                  "HTTP/2 accepted at the front end",
+                  "HTTP/2-to-HTTP/1 downgrade",
+                  "unsafe Content-Length or Transfer-Encoding reconstruction"
+                ],
+                "status": "review",
+                "reason": "HTTP/2 compatibility is confirmed, but parser and back-end behavior require controlled validation.",
+                "protocol_compatible": true,
+                "requirement_evidence": [
+                  {
+                    "requirement": "HTTP/2 accepted at the front end",
+                    "status": "confirmed",
+                    "evidence": "Dedicated HTTP/2 negotiation result."
+                  },
+                  {
+                    "requirement": "HTTP/2-to-HTTP/1 downgrade",
+                    "status": "unknown",
+                    "evidence": "not externally observable"
+                  },
+                  {
+                    "requirement": "unsafe Content-Length or Transfer-Encoding reconstruction",
+                    "status": "not tested",
+                    "evidence": "not tested; confirmation requires a potentially disruptive desync sequence"
+                  }
+                ],
+                "unverified_requirements": [
+                  "HTTP/2-to-HTTP/1 downgrade",
+                  "unsafe Content-Length or Transfer-Encoding reconstruction"
+                ],
+                "active_validation": false
+              },
+              {
+                "key": "client-side",
+                "name": "Client-side desync",
+                "requires_protocol": "HTTP/1",
+                "requirements": [
+                  "browser-compatible request reaches the endpoint",
+                  "server responds without consuming the body",
+                  "client connection remains reusable"
+                ],
+                "status": "review",
+                "reason": "HTTP/1 compatibility is confirmed, but parser and back-end behavior require controlled validation.",
+                "protocol_compatible": true,
+                "requirement_evidence": [
+                  {
+                    "requirement": "browser-compatible request reaches the endpoint",
+                    "status": "unknown",
+                    "evidence": "Browser delivery, CORS, redirect, and credential behavior were not tested."
+                  },
+                  {
+                    "requirement": "server responds without consuming the body",
+                    "status": "not tested",
+                    "evidence": "A safe ordinary request cannot confirm early-response/body-consumption behavior."
+                  },
+                  {
+                    "requirement": "client connection remains reusable",
+                    "status": "possible",
+                    "evidence": "possible under HTTP/1.1 defaults"
+                  }
+                ],
+                "unverified_requirements": [
+                  "browser-compatible request reaches the endpoint",
+                  "server responds without consuming the body",
+                  "client connection remains reusable"
+                ],
+                "active_validation": false
+              },
+              {
+                "key": "pause-based",
+                "name": "Pause-based CL.0",
+                "requires_protocol": "HTTP/1",
+                "requirements": [
+                  "early server response before the request is complete",
+                  "connection remains reusable",
+                  "follow-up request can be influenced"
+                ],
+                "status": "review",
+                "reason": "HTTP/1 compatibility is confirmed, but parser and back-end behavior require controlled validation.",
+                "protocol_compatible": true,
+                "requirement_evidence": [
+                  {
+                    "requirement": "early server response before the request is complete",
+                    "status": "not tested",
+                    "evidence": "A safe ordinary request cannot confirm early-response/body-consumption behavior."
+                  },
+                  {
+                    "requirement": "connection remains reusable",
+                    "status": "unknown",
+                    "evidence": "not externally observable without a desync sequence"
+                  },
+                  {
+                    "requirement": "follow-up request can be influenced",
+                    "status": "unknown",
+                    "evidence": "Requires deployment or controlled staging evidence."
+                  }
+                ],
+                "unverified_requirements": [
+                  "early server response before the request is complete",
+                  "connection remains reusable",
+                  "follow-up request can be influenced"
+                ],
+                "active_validation": false
+              }
+            ],
+            "desync_version_advisories": [],
+            "desync_version_match_count": 0,
+            "desync_review_count": 7,
+            "desync_catalog_version": "2026-08-09",
+            "desync_method": "Safe prerequisite and version correlation only; no request-smuggling payload or connection poisoning.",
+            "desync_active_validation": false,
+            "xmlrpc_accessible": false,
+            "risk_score": 60,
+            "scan_status": "complete",
+            "wordpress_check_status": "not_run",
+            "scan_usage": {
+              "tools_run": 8,
+              "tool_workers": 8,
+              "tool_errors": 0,
+              "duration": 8.2
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
